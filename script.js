@@ -49,13 +49,13 @@ const LINEAGE = {
   },
   finbot: {
     layers: [
-      [{ id: 'txt', t: 'Telegram text', s: 'source' }, { id: 'voice', t: 'Voice note', s: 'source' }],
-      [{ id: 'llm', t: 'Gemini', s: 'ai', sub: 'speech → JSON' }],
-      [{ id: 'api', t: 'FastAPI', s: 'serve', sub: '+ Celery workers' }],
-      [{ id: 'pg', t: 'PostgreSQL', s: 'silver', sub: 'constraints · idx' }],
-      [{ id: 'st', t: 'Streamlit', s: 'serve', sub: 'dashboard' }, { id: 'nx', t: 'Next.js', s: 'serve', sub: 'analytics UI' }]
+      [{ id: 'app', t: 'FinBot app', s: 'source', sub: 'Telegram · Gemini' }, { id: 'bcb', t: 'Banco Central', s: 'source', sub: 'IPCA API' }],
+      [{ id: 'br', t: 'Bronze', s: 'bronze', sub: 'incremental' }],
+      [{ id: 'sv', t: 'Silver', s: 'silver', sub: 'typed · quarantine' }],
+      [{ id: 'gd', t: 'Gold', s: 'gold', sub: '84 dbt tests ✓' }],
+      [{ id: 'bi', t: 'Dashboards', s: 'serve', sub: 'Streamlit · Next.js' }, { id: 'real', t: 'Real spending', s: 'serve', sub: 'IPCA-adjusted' }]
     ],
-    edges: [['txt', 'llm'], ['voice', 'llm'], ['llm', 'api'], ['api', 'pg'], ['pg', 'st'], ['pg', 'nx']]
+    edges: [['app', 'br'], ['bcb', 'br'], ['br', 'sv'], ['sv', 'gd'], ['gd', 'bi'], ['gd', 'real']]
   }
 };
 

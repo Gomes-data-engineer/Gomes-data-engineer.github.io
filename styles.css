@@ -211,6 +211,7 @@ h2 { margin-top: 12px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.025e
 .case-side { display: flex; flex-direction: column; gap: 12px; }
 /* CONDENSED CONTENT: one-line summary, impact bullets, 2x2 results, expandable detail */
 .case-sum { margin-top: 6px; color: var(--muted); font-size: 15px; max-width: 760px; }
+.case-sum a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .case ul.impact, .card ul.impact, .about-list { list-style: none; padding: 0; display: grid; gap: 10px; align-content: start; }
 ul.impact li, .about-list li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.5; }
 ul.impact li::before, .about-list li::before {

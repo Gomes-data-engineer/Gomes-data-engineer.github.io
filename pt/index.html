@@ -278,20 +278,22 @@
       <div class="cards">
         <article class="card spot reveal">
           <div class="card-top">
-            <span class="tag tag-ai">App de dados · LLM</span>
+            <span class="tag tag-ai">Plataforma de dados · LLM</span>
             <a class="card-link" href="https://github.com/Gomes-data-engineer/finbot" target="_blank" rel="noopener" aria-label="FinBot no GitHub">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
             </a>
           </div>
-          <h3>FinBot: finanças por conversa</h3>
-          <p class="case-sum">Texto ou áudio no Telegram → o Gemini transforma em JSON → PostgreSQL → dashboards.</p>
+          <h3>FinBot: app de finanças + plataforma de dados analítica</h3>
+          <p class="case-sum">Um app de finanças com Telegram + Gemini alimentando seu próprio warehouse: ingestão incremental (app + API do Banco Central) → dbt Bronze/Silver/Gold → dashboards, rodando diariamente no Airflow. Dados sintéticos; <a href="https://gomes-data-engineer.github.io/finbot/" target="_blank" rel="noopener">dbt docs</a>.</p>
           <div class="lineage-box"><div class="lineage" data-lineage="finbot"></div></div>
           <ul class="impact">
-            <li>Esquema com CHECK constraints que mantêm os parcelamentos consistentes</li>
-            <li>Gateway FastAPI, workers Celery e front-end Next.js em Docker Compose</li>
+            <li>21 modelos dbt + 84 testes passando em DuckDB e Postgres; os 23 defeitos plantados nos dados são detectados</li>
+            <li>Cargas incrementais por watermark, com testes provando que equivalem a uma carga completa; linhas inválidas vão para quarentena, nunca são descartadas</li>
+            <li>DAG no Airflow 3 com retries, backfill e alertas de falha no Telegram; CI bloqueia a cada push</li>
+            <li>Gastos corrigidos para reais de hoje com o IPCA do Banco Central</li>
           </ul>
           <ul class="chips">
-            <li>Python</li><li>PostgreSQL</li><li>Supabase</li><li>FastAPI</li><li>Celery</li><li>Docker</li><li>Streamlit</li><li>Next.js</li><li>Gemini</li><li>Telegram</li>
+            <li>Python</li><li>SQL</li><li>dbt Core</li><li>Airflow</li><li>DuckDB</li><li>PostgreSQL</li><li>GitHub Actions</li><li>PySpark</li><li>Gemini</li><li>Telegram</li>
           </ul>
         </article>
       </div>
